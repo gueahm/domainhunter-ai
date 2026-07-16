@@ -1,9 +1,9 @@
 const express = require("express");
-
 const router = express.Router();
 
-router.post("/analyze", (req, res) => {
+const { analyzeDomain } = require("../services/domain.service");
 
+router.post("/analyze", (req, res) => {
     const { domain } = req.body;
 
     if (!domain) {
@@ -12,18 +12,9 @@ router.post("/analyze", (req, res) => {
         });
     }
 
-    const brand = domain
-        .replace(/^https?:\/\//, "")
-        .replace(/^www\./, "")
-        .split(".")[0];
+    const result = analyzeDomain(domain);
 
-    res.json({
-        domain,
-        brand,
-        extension: domain.split(".").pop(),
-        status: "Analyzed successfully"
-    });
-
+    res.json(result);
 });
 
 module.exports = router;

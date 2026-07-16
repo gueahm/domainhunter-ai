@@ -1,4 +1,5 @@
 const domainRoutes = require("./routes/domain.routes");
+const companyRoutes = require("./routes/company.routes");
 const express = require("express");
 const cors = require("cors");
 
@@ -15,4 +16,5 @@ app.get("/", (req, res) => {
     });
 });
 app.use("/api/domain", domainRoutes);
+app.use("/api/company", companyRoutes);
 module.exports = app;

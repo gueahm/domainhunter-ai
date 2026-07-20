@@ -1,9 +1,12 @@
-const MockProvider = require("../providers/mock.provider");
-
-const provider = new MockProvider();
+const { Op } = require("sequelize");
+const Company = require("../models/company.model");
+const Post = require("../models/post.model");
 
 async function searchCompaniesByIndustry(industries) {
-  const companies = await provider.searchCompanies(industries);
+  // Query companies that have industry overlap from our database
+  const companies = await Company.findAll({
+    include: [Post]
+  });
 
   return companies.filter(company =>
     company.industries.some(industry =>
